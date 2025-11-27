@@ -1,0 +1,581 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #f5f5f5 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.menu-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Menú Principal */
+.menu {
+    background-color: white;
+    color: #1950C7;
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(25, 80, 199, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: visible;
+    border: 3px solid #1950C7;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.menu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(25, 80, 199, 0.2), 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: repeating-linear-gradient(
+        90deg,
+        #1950C7 0px,
+        #1950C7 10px,
+        white 10px,
+        white 20px
+    );
+    animation: slideStripes 2s linear infinite;
+}
+
+@keyframes slideStripes {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 20px 0;
+    }
+}
+
+.menu::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: repeating-linear-gradient(
+        90deg,
+        #1950C7 0px,
+        #1950C7 10px,
+        white 10px,
+        white 20px
+    );
+}
+
+.menu-content {
+    position: relative;
+    z-index: 2;
+}
+
+.menu-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-container {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-img {
+    width: 150px;
+    height: auto;
+    max-width: 200px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.logo-img:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 5px 15px rgba(25, 80, 199, 0.4));
+}
+
+.restaurant-name {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #1950C7;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(25, 80, 199, 0.2);
+    transition: all 0.3s ease;
+    animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.restaurant-name:hover {
+    transform: scale(1.05);
+    text-shadow: 3px 3px 8px rgba(25, 80, 199, 0.4);
+    color: #1950C7;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: #1950C7;
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+.tagline:hover {
+    color: #ff9966;
+    transform: scale(1.05);
+    letter-spacing: 3px;
+}
+
+/* Contenido del menú */
+.menu-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.menu-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Secciones */
+.menu-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #1950C7;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 3px solid #1950C7;
+    padding-bottom: 8px;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.section-title:hover {
+    transform: translateX(5px);
+    color: #ff9966;
+    border-bottom-color: #ff9966;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 30%;
+    height: 1px;
+    background: #1950C7;
+    opacity: 0.5;
+    transition: width 0.3s ease;
+}
+
+.section-title:hover::after {
+    width: 50%;
+    background: #ff9966;
+}
+
+/* Items del menú */
+.menu-item {
+    margin-bottom: 20px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    animation: fadeInItem 0.5s ease-out both;
+}
+
+.menu-item:nth-child(1) { animation-delay: 0.1s; }
+.menu-item:nth-child(2) { animation-delay: 0.15s; }
+.menu-item:nth-child(3) { animation-delay: 0.2s; }
+.menu-item:nth-child(4) { animation-delay: 0.25s; }
+.menu-item:nth-child(5) { animation-delay: 0.3s; }
+.menu-item:nth-child(6) { animation-delay: 0.35s; }
+
+@keyframes fadeInItem {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.menu-item:hover {
+    background: linear-gradient(90deg, rgba(25, 80, 199, 0.05) 0%, rgba(255, 153, 102, 0.05) 100%);
+    transform: translateX(8px);
+    box-shadow: 0 4px 12px rgba(25, 80, 199, 0.1);
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+}
+
+.item-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1950C7;
+    flex: 1;
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover .item-name {
+    color: #1950C7;
+    font-weight: 700;
+    transform: translateX(3px);
+}
+
+.item-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1950C7;
+    margin-left: 15px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover .item-price {
+    color: #ff9966;
+    transform: scale(1.1);
+}
+
+.item-price::before {
+    content: '•';
+    color: #1950C7;
+    margin-right: 5px;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover .item-price::before {
+    color: #ff9966;
+    opacity: 1;
+}
+
+.item-description {
+    font-size: 0.85rem;
+    color: #1950C7;
+    font-style: italic;
+    margin-top: 3px;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover .item-description {
+    opacity: 1;
+    color: #1950C7;
+    transform: translateX(5px);
+}
+
+/* Estilos para menú de bebidas */
+.menu-drinks {
+    background-color: white;
+}
+
+.drinks-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.drinks-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.drink-item {
+    margin-bottom: 15px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.drink-item:hover {
+    background: linear-gradient(90deg, rgba(25, 80, 199, 0.05) 0%, rgba(255, 153, 102, 0.05) 100%);
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(25, 80, 199, 0.1);
+}
+
+.drink-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+}
+
+.drink-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1950C7;
+}
+
+.drink-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1950C7;
+    margin-left: 15px;
+}
+
+.drink-info {
+    font-size: 0.8rem;
+    color: #1950C7;
+    font-style: italic;
+    margin-top: 3px;
+    opacity: 0.85;
+}
+
+.drink-prices {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1950C7;
+}
+
+/* Panel azul decorativo */
+.blue-panel {
+    background: linear-gradient(135deg, #1950C7 0%, #1a5feb 100%);
+    width: 140px;
+    position: relative;
+    padding: 25px 15px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+    box-shadow: 4px 4px 15px rgba(25, 80, 199, 0.4);
+    transition: all 0.3s ease;
+    animation: panelPulse 4s ease-in-out infinite;
+}
+
+@keyframes panelPulse {
+    0%, 100% {
+        box-shadow: 4px 4px 15px rgba(25, 80, 199, 0.4);
+    }
+    50% {
+        box-shadow: 6px 6px 20px rgba(25, 80, 199, 0.6);
+    }
+}
+
+.blue-panel:hover {
+    transform: scale(1.05);
+    box-shadow: 6px 6px 25px rgba(25, 80, 199, 0.6);
+}
+
+.bird-panel-1 {
+    width: 80px;
+    height: 120px;
+}
+
+.bird-panel-2 {
+    width: 75px;
+    height: 100px;
+    margin-top: 20px;
+}
+
+.blue-panel .bird-decoration svg {
+    filter: none;
+}
+
+/* Decoraciones de pájaros */
+.decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.bird-decoration {
+    position: absolute;
+    opacity: 0.9;
+}
+
+.bird-chef-drinking {
+    top: 5%;
+    right: 3%;
+    width: 90px;
+    height: 140px;
+}
+
+.bird-small-drinking {
+    top: 25%;
+    right: 2%;
+    width: 70px;
+    height: 100px;
+}
+
+.bird-wine-empanadas {
+    top: 45%;
+    right: 1%;
+    width: 110px;
+    height: 130px;
+}
+
+.bird-rooster-chef {
+    bottom: 5%;
+    right: 2%;
+    width: 100px;
+    height: 120px;
+}
+
+.bird-decoration svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(2px 2px 4px rgba(25, 80, 199, 0.3));
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .drinks-content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .blue-panel {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .drinks-content {
+        grid-template-columns: 1fr;
+    }
+
+    .restaurant-name {
+        font-size: 2.5rem;
+    }
+
+    .tagline {
+        font-size: 1rem;
+    }
+
+    .menu {
+        padding: 25px 20px;
+    }
+
+    .item-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .item-price {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+
+    .drink-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .drink-price {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+}
+
+@media print {
+    body {
+        background-color: white;
+        padding: 0;
+    }
+
+    .menu {
+        box-shadow: none;
+        page-break-after: always;
+        border: none;
+    }
+
+    .menu::before,
+    .menu::after {
+        display: none;
+    }
+
+    .menu:last-child {
+        page-break-after: auto;
+    }
+
+    .decorations {
+        opacity: 0.6;
+    }
+}
